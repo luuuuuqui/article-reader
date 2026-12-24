@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Reading mode</title>
+    <link rel="stylesheet" href="src/vendor/github-markdown.css" />
+    <link rel="stylesheet" href="src/reader.css" />
+    <script type="module" src="/src/reader.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article-body">Skip to article</a>
+
+    <header class="reader-bar">
+      <a
+        class="reader-name"
+        href="./reader.html"
+        aria-label="article reader, home"
+      >
+        <span class="reader-mark" aria-hidden="true"></span>
+        reader
+      </a>
+      <a
+        class="source-link"
+        id="source-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        Open original page
+      </a>
+    </header>
+
+    <main class="reader-frame">
+      <p
+        class="reader-state"
+        id="reader-state"
+        role="status"
+        aria-live="polite"
+      >
+        Preparing article…
+      </p>
+
+      <article class="markdown-body reader-content" id="article" hidden>
+        <header class="article-heading">
+          <h1 id="article-title"></h1>
+          <p class="article-byline" id="article-byline" hidden></p>
+        </header>
+        <div id="article-body"></div>
+      </article>
+    </main>
+  </body>
+</html>
