@@ -11,10 +11,10 @@ npm install
 npm run build
 ```
 
-then load the `dist/` folder as an unpacked extension:
+then load the matching folder from `dist/` as an unpacked extension:
 
-- chromium: open the browser's extensions page, enable developer mode, and choose load unpacked.
-- firefox or zen: open `about:debugging#/runtime/this-firefox`, choose this firefox, then load temporary add-on and select `dist/manifest.json`.
+- chromium: open the browser's extensions page, enable developer mode, choose load unpacked, and select `dist/chromium/`.
+- firefox or zen: open `about:debugging#/runtime/this-firefox`, choose this firefox, then load temporary add-on and select `dist/firefox/manifest.json`.
 
 ## design and behavior
 

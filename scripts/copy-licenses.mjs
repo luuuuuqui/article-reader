@@ -3,8 +3,10 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
-const outputDirectory = resolve(projectRoot, "dist/licenses");
-mkdirSync(outputDirectory, { recursive: true });
+const outputDirectories = [
+  resolve(projectRoot, "dist/chromium/licenses"),
+  resolve(projectRoot, "dist/firefox/licenses"),
+];
 
 const licenses = [
   ["LICENSE", "article-reader.LICENSE"],
@@ -18,7 +20,9 @@ const licenses = [
 
 for (const [source, filename] of licenses) {
   const sourcePath = resolve(projectRoot, source);
-  const destinationPath = resolve(outputDirectory, filename);
-  mkdirSync(dirname(destinationPath), { recursive: true });
-  copyFileSync(sourcePath, destinationPath);
+  for (const outputDirectory of outputDirectories) {
+    const destinationPath = resolve(outputDirectory, filename);
+    mkdirSync(dirname(destinationPath), { recursive: true });
+    copyFileSync(sourcePath, destinationPath);
+  }
 }

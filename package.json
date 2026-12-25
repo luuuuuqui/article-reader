@@ -8,7 +8,7 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
-    "build": "vite build && node scripts/copy-licenses.mjs"
+    "build": "vite build && node scripts/package-extensions.mjs && node scripts/copy-licenses.mjs"
   },
   "dependencies": {
     "webxtract": "^0.0.6"
