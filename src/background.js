@@ -1,5 +1,3 @@
-import { extract } from "webxtract";
-
 chrome.action.onClicked.addListener((tab) => {
   void openReader(tab);
 });
@@ -32,26 +30,11 @@ async function openReader(tab) {
       throw new Error("the current page has no html");
     }
 
-    const result = await extract(html, {
-      url,
-      formats: ["html"],
-    });
-
-    if (!result.html?.trim()) {
-      throw new Error("no main content was found");
-    }
-
     await chrome.storage.session.set({
       [requestId]: {
-        status: "ready",
+        status: "captured",
         sourceUrl: url,
-        article: {
-          title: result.title,
-          authors: result.authors,
-          publishedAt: result.publishedAt,
-          site: result.site,
-          html: result.html,
-        },
+        html,
       },
     });
   } catch (error) {
@@ -81,9 +64,5 @@ function getReadableError(error) {
     return "The browser blocked access to this page. Try a regular web page.";
   }
 
-  if (error instanceof Error && error.message.includes("no main content")) {
-    return "No main article was found on this page.";
-  }
-
-  return "Could not extract this page. Try again after it finishes loading.";
+  return "Could not prepare this page for reading. Try again after it finishes loading.";
 }

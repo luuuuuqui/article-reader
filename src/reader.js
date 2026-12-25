@@ -5,6 +5,7 @@ const byline = document.querySelector("#article-byline");
 const articleBody = document.querySelector("#article-body");
 const readerState = document.querySelector("#reader-state");
 const sourceLink = document.querySelector("#source-link");
+let extractionStarted = false;
 
 if (!requestId) {
   showMessage("Open a page and click the extension icon to start reading.");
@@ -45,18 +46,55 @@ function handleRequest(request) {
 
   if (request.status === "error") {
     showMessage(request.message);
-    void chrome.storage.session.remove(requestId);
+    clearRequest();
     return;
   }
 
-  if (request.status !== "ready" || !request.article) {
+  if (
+    request.status !== "captured" ||
+    typeof request.html !== "string" ||
+    typeof request.sourceUrl !== "string"
+  ) {
     showMessage("Could not load this article.");
+    clearRequest();
     return;
   }
 
-  renderArticle(request.article, request.sourceUrl);
-  void chrome.storage.session.remove(requestId);
+  if (extractionStarted) {
+    return;
+  }
+
+  extractionStarted = true;
+  void extractArticle(request);
+}
+
+async function extractArticle(request) {
+  try {
+    const { extract } = await import("webxtract");
+    const result = await extract(request.html, {
+      url: request.sourceUrl,
+      formats: ["html"],
+    });
+
+    if (!result.html?.trim()) {
+      showMessage("No main article was found on this page.");
+      return;
+    }
+
+    renderArticle(result, request.sourceUrl);
+  } catch (error) {
+    console.error("could not extract the article", error);
+    showMessage(
+      "Could not extract this page. Try again after it finishes loading.",
+    );
+  } finally {
+    clearRequest();
+  }
+}
+
+function clearRequest() {
   chrome.storage.onChanged.removeListener(handleStorageChange);
+  void chrome.storage.session.remove(requestId);
 }
 
 function renderArticle(data, sourceUrl) {
