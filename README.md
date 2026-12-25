@@ -1,30 +1,33 @@
-# Article Reader
+# article reader
 
-a Chromium extension that turns the current page into a clean reading view.
+a cross-browser extension that turns the current page into a clean reading view.
 
 ## development
 
-Use Node.js `20.19+` or `22.12+`.
+use node.js `20.19+` or `22.12+`.
 
 ```sh
 npm install
 npm run build
 ```
 
-Then open `chrome://extensions` or `brave://extensions`, enable Developer mode, and load the `dist/` folder.
+then load the `dist/` folder as an unpacked extension:
+
+- chromium: open the browser's extensions page, enable developer mode, and choose load unpacked.
+- firefox or zen: open `about:debugging#/runtime/this-firefox`, choose this firefox, then load temporary add-on and select `dist/manifest.json`.
 
 ## design and behavior
 
-- Article extraction runs locally with `webxtract`.
-- The reader uses semantic HTML and custom CSS.
-- The layout keeps a comfortable reading column and quiet controls.
-- Page content stays in the browser and is not sent to an external service.
-- Extracted content is filtered before it is rendered.
+- article extraction runs locally with `webxtract`.
+- the reader uses semantic html and custom css.
+- the layout keeps a comfortable reading column and quiet controls.
+- page content stays in the browser and is not sent to an external service.
+- extracted content is filtered before it is rendered.
 
-The reader styles use [github-markdown-css](https://github.com/sindresorhus/github-markdown-css) as a base. The CSS notice and `webxtract` licenses are copied to `dist/licenses/` during the build.
+the reader styles use [github-markdown-css](https://github.com/sindresorhus/github-markdown-css) as a base. the css notice and `webxtract` licenses are copied to `dist/licenses/` during the build.
 
-Article images still load from the URLs provided by the page. The extractor and the rest of the extension do not send page content to external services.
+article images still load from the urls provided by the page. the extractor and the rest of the extension do not send page content to external services.
 
 ## license
 
-Original project code is licensed under the MIT License. See `LICENSE`. Third-party components retain their own licenses.
+original project code is licensed under the mit license. see `LICENSE`. third-party components retain their own licenses.

@@ -8,6 +8,7 @@
     "default_title": "Open in reading mode"
   },
   "background": {
+    "scripts": ["background.js"],
     "service_worker": "background.js",
     "type": "module"
   }
